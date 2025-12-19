@@ -96,7 +96,9 @@ public class GothamPatrol : MonoBehaviour
     /// </summary>
     void HandleMovement()
     {
-        // استفاده از GetAxis برای حرکت نرم و پیوسته
+        /// <summary>
+        /// استفاده از input manager 
+        /// </summary>
         float horizontalInput = Input.GetAxis("Horizontal");
         float verticalInput = Input.GetAxis("Vertical");
 
@@ -152,6 +154,9 @@ public class GothamPatrol : MonoBehaviour
             batSignal.transform.Rotate(Vector3.forward * 25f * Time.deltaTime);
         }
 
+        /// <summary>
+        ///حالت مخفی کاری نور صحنه کم میشود و اگر قبلا در حالت هشدار بوده است آلارم قطع خواهد شد 
+        /// </summary>
         if (currentState == BatmanState.Stealth)
         {
             globalLight.intensity = 0.3f;
@@ -160,6 +165,9 @@ public class GothamPatrol : MonoBehaviour
             alertLightRed.SetActive(false);
             alertLightBlue.SetActive(false);
         }
+        /// <summary>
+        ///حالت هشدار که نور صغحه به حالت عادی باز میگردد و با توجه به تایمر نور آبی و قرمز نشان داده میشود 
+        /// </summary>
         else if (currentState == BatmanState.Alert)
         {
             globalLight.intensity = 1.0f;
@@ -173,6 +181,9 @@ public class GothamPatrol : MonoBehaviour
                 flashTimer = 0;
             }
         }
+        /// <summary>
+        ///حالت نرمال صفحه که اگر در حالت هشدار بوده است آلارم قطع شود 
+        /// </summary>
         else
         {
             globalLight.intensity = 1.0f;
